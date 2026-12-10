@@ -253,6 +253,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .phone .pl span{width:46px;height:46px;border-radius:50%;background:#fffcf1eb;display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
 .phone:hover .pl span{transform:scale(1.12);background:var(--yolk)}
 .phone.playing .pl{opacity:0}
+.phone .snd{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:2;background:#1d1b16cc;color:#fff;border-radius:20px;padding:4px 9px;font-size:.58rem;white-space:nowrap;opacity:0;transition:opacity .3s}
+.phone.sound .snd{opacity:1}
+.phone.has-audio .pl::after{content:"Toca para ver con sonido";position:absolute;bottom:42px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000a}
 
 /* reveal: visible por defecto; solo se anima si hay JS */
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -474,7 +477,7 @@ const v=(p,i,g)=>({src:`media/p${p}-${i}.mp4`,poster:`media/p${p}-${i}.jpg`,g});
 const cat={
   promo:{name:'Promoción',t:'Contenido de promoción',d:'Es ese contenido que busca encender la chispa. Lo uso para dar a conocer ofertas, lanzamientos o campañas especiales que hagan que tu audiencia quiera actuar ya.',items:[v(5,1),v(5,2,true),v(5,3),v(6,1,true),v(6,2),v(6,3)],fb:'#F5C400',ff:'#FFD83D',fc:'#1D1B16'},
   info:{name:'Informativo',t:'Contenido informativo',d:'Me encanta este porque no solo es útil, sino que posiciona la marca como experta. Es contenido que responde dudas, enseña y ayuda, y eso siempre genera confianza.',items:[v(8,1),v(8,2),v(8,3),v(9,1),v(9,2),v(9,3)],fb:'#E9DFB8',ff:'#FFFFFF',fc:'#1D1B16'},
-  recaps:{name:'Recaps',t:'Recaps',d:'Es como un highlight de lo mejor. Resumo en fotos o videos los momentos más importantes de un evento o campaña para transmitir toda la energía y la esencia de lo que pasó.',items:[{src:'media/r-1.mp4',poster:'media/r-1.jpg',g:true},v(11,1),v(11,2),v(11,3)],fb:'#000000',ff:'#1D1B16',fc:'#FFD83D'},
+  recaps:{name:'Recaps',t:'Recaps',d:'Es como un highlight de lo mejor. Resumo en fotos o videos los momentos más importantes de un evento o campaña para transmitir toda la energía y la esencia de lo que pasó.',items:[{src:'media/r-1.mp4',poster:'media/r-1.jpg',g:true,a:true},v(11,1),v(11,2),v(11,3)],fb:'#000000',ff:'#1D1B16',fc:'#FFD83D'},
   producto:{name:'Producto',t:'Contenido de producto',d:'Nada de mostrar el producto de forma aburrida. Mejor hazlo de una manera atractiva, clara y auténtica, para que las personas entiendan por qué lo necesitan en su vida.',items:[v(13,1),v(13,2,true),v(13,3,true),v(14,1),v(14,2),v(14,3),v(15,1,true),v(15,2,true),v(15,3,true)],fb:'#F2E6B0',ff:'#FFF1B3',fc:'#1D1B16'}
 };
 const fw=document.getElementById('folders');
@@ -494,16 +497,17 @@ function openSheet(k){const c=cat[k];
     <span class="eyebrow mono">Carpeta · ${c.items.length} videos</span><h2><span class="big" style="font-size:clamp(2.4rem,5vw,3.8rem)">${w1.toLowerCase()}</span> <span class="ser" style="font-size:clamp(2.2rem,4.6vw,3.4rem)">${rest.join(' ')}</span></h2>
     <p class="lead">${c.d}</p>
     <div class="legend mono"><span class="g"><i></i>Grabado y editado por mí</span><span><i></i>Editado por mí</span></div>
-    <div class="phones">${c.items.map((it,i)=>`<div class="phone" style="--i:${i}"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="metadata"></video>
+    <div class="phones">${c.items.map((it,i)=>`<div class="phone${it.a?' has-audio':''}" style="--i:${i}"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="metadata"></video>
       <div class="pl"><span>${playI}</span></div><span class="tg ${it.g?'g':''}"><i></i>${it.g?'Grabado + editado':'Editado por mí'}</span></div>`).join('')}</div></div>`;
   document.body.appendChild(bg);document.body.style.overflow='hidden';
   const close=()=>{bg.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc)};
   const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
   bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.x'))close()});
+  bg.querySelectorAll('.phone.has-audio').forEach(p=>p.insertAdjacentHTML('beforeend','<span class="snd mono" aria-hidden="true">🔊 Con sonido</span>'));
   bg.querySelectorAll('.phone').forEach(p=>{const vd=p.querySelector('video');
-    const play=()=>{vd.play().then(()=>p.classList.add('playing')).catch(()=>{})},stop=()=>{vd.pause();p.classList.remove('playing')};
-    if(matchMedia('(hover:hover)').matches){p.onmouseenter=play;p.onmouseleave=stop}
-    p.onclick=()=>vd.paused?play():stop()});
+    const play=(snd)=>{if(snd){bg.querySelectorAll('.phone video').forEach(o=>{if(o!==vd){o.pause();o.muted=true;o.closest('.phone').classList.remove('playing','sound')}});vd.muted=false;vd.volume=1;p.classList.add('sound')}vd.play().then(()=>p.classList.add('playing')).catch(()=>{vd.muted=true;p.classList.remove('sound');vd.play().then(()=>p.classList.add('playing')).catch(()=>{})})},stop=()=>{vd.pause();p.classList.remove('playing')};
+    if(matchMedia('(hover:hover)').matches){p.onmouseenter=()=>{if(vd.paused){vd.muted=true;play(false)}};p.onmouseleave=()=>{if(!p.classList.contains('sound'))stop()}}
+    p.onclick=()=>{if(vd.paused||vd.muted)play(true);else{stop();vd.muted=true;p.classList.remove('sound')}}});
   bg.querySelector('.x').focus();
 }
 
