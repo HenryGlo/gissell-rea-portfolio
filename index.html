@@ -172,6 +172,16 @@ h2 .ser{font-size:clamp(2.6rem,6vw,5rem)}
 .case .k em{font-family:var(--serif);font-weight:400}
 .case b{display:block;margin:10px 0 4px}
 .case p{margin:0;color:var(--muted)}
+.stack{margin-top:64px;border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:26px 28px}
+.stack-lbl{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px 32px}
+.logos li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem;transition:transform .3s var(--ease)}
+.logos li:hover{transform:translateY(-3px)}
+.logos img{width:30px;height:30px;object-fit:contain}
+.logos img.wide{width:44px}
+.cta-strip{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;background:var(--yolk);border-radius:22px;padding:22px 28px}
+.cta-strip p{margin:0;max-width:60ch}
+@media (max-width:700px){.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 
 /* cierre (amarillo) */
 .end{background:var(--yolk);overflow:hidden}
@@ -342,13 +352,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <p class="mono example">Textos de ejemplo · reemplazar con sus paquetes reales</p>
 
-  <div class="rv" style="margin-top:110px"><span class="eyebrow mono">Casos de éxito</span><h2><span class="big">resultados</span> <span class="ser">reales</span></h2></div>
+  <div class="rv" style="margin-top:110px"><span class="eyebrow mono">Por qué conmigo</span><h2><span class="big">calidad</span> <span class="ser">que se nota</span></h2></div>
   <div class="cases">
-    <div class="case rv"><div class="k">+XX<em>%</em></div><b>[Marca cliente]</b><p>Alcance en el primer mes con contenido de producto.</p></div>
-    <div class="case rv"><div class="k">XX<em>k</em></div><b>[Evento]</b><p>Visualizaciones orgánicas del recap.</p></div>
-    <div class="case rv"><div class="k">x3</div><b>[Marca cliente]</b><p>Más mensajes con contenido informativo.</p></div>
+    <div class="case rv"><div class="k">+200</div><b>Videos editados</b><p>Reels, TikToks, anuncios y recaps para marcas, eventos y creadoras. Experiencia que se ve en cada corte.</p></div>
+    <div class="case rv"><div class="k">4K<em>pro</em></div><b>Equipo de alta gama</b><p>Grabo con Apple y DJI: imagen nítida, audio limpio y tomas estables que hacen ver tu marca premium.</p></div>
+    <div class="case rv"><div class="k">100<em>%</em></div><b>Herramientas premium</b><p>Edito con CapCut Pro, diseño en Canva Pro y uso Claude Pro para ideas y guiones que conectan.</p></div>
   </div>
-  <p class="mono example">Cifras de ejemplo · reemplazar con casos reales</p>
+  <div class="stack rv">
+    <span class="mono stack-lbl">Mi equipo &amp; herramientas</span>
+    <ul class="logos">
+      <li><img src="media/logos/apple.svg" alt=""><span>Apple</span></li>
+      <li><img src="media/logos/dji.svg" alt="" class="wide"><span>DJI</span></li>
+      <li><img src="media/logos/capcut.svg" alt=""><span>CapCut Pro</span></li>
+      <li><img src="media/logos/canva.svg" alt=""><span>Canva Pro</span></li>
+      <li><img src="media/logos/claude.svg" alt=""><span>Claude Pro</span></li>
+    </ul>
+  </div>
+  <div class="cta-strip rv"><p><b>Tu marca merece verse así de bien.</b> Hagamos contenido que la gente se detenga a mirar.</p><button class="pill" data-go="contacto">Quiero mi contenido</button></div>
 </div></section>
 
 <section class="end pad gut" id="contacto"><div class="wrap">
