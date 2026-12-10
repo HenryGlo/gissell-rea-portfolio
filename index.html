@@ -83,8 +83,28 @@ h1 .l:nth-child(3)>span{animation-delay:.24s}
 .bubble i:nth-child(2){animation-delay:.15s}.bubble i:nth-child(3){animation-delay:.3s}
 .rec{position:absolute;right:16px;top:16px;background:#1d1b16bf;color:var(--cream);border-radius:20px;padding:5px 10px;display:flex;gap:7px;align-items:center;z-index:2;backdrop-filter:blur(4px)}
 .rec i{width:7px;height:7px;border-radius:50%;background:#e2483a;animation:blink 1.2s steps(2) infinite}
-.mini{position:absolute;right:-46px;bottom:-34px;width:118px;aspect-ratio:9/16;border-radius:18px;border:5px solid var(--ink);overflow:hidden;background:var(--ink);z-index:5;transform:rotate(6deg);box-shadow:0 20px 30px -16px #1d1b1690;animation:floaty 6s -2s ease-in-out infinite}
-.mini video{width:100%;height:100%;object-fit:cover}
+/* teléfono del hero */
+.photo-wrap:has(.phone-hero){width:min(320px,86%)}
+.photo-wrap:has(.phone-hero)::before{border-radius:44px}
+.photo.phone-hero{aspect-ratio:9/16;border-radius:44px;border:9px solid var(--ink);background:#000;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.feed{position:absolute;inset:0;overflow:hidden;border-radius:35px}
+.feed video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.77,0,.18,1);will-change:transform}
+.feed::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,transparent 18%,transparent 72%,#0006);pointer-events:none;z-index:1}
+.notch{position:absolute;top:8px;left:50%;translate:-50% 0;width:34%;height:22px;border-radius:20px;background:var(--ink);z-index:3}
+.bars{position:absolute;top:40px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:3px;border-radius:3px;background:#fff5;overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.phone-hero .rec{top:54px;right:14px}
+.side{position:absolute;right:10px;bottom:70px;display:grid;gap:16px;z-index:3;color:#fff;text-align:center}
+.side span{display:grid;justify-items:center;gap:2px}
+.side svg{width:28px;height:28px;fill:#fff;filter:drop-shadow(0 2px 4px #0006)}
+.side span:first-child svg{fill:#ff3b5c;animation:beat 1.6s ease-in-out infinite}
+.side small{font-size:.66rem;font-weight:600;text-shadow:0 1px 3px #0008}
+.swipe{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:flex;align-items:center;gap:6px;background:#fffcf1eb;color:var(--ink);border-radius:20px;padding:6px 12px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;z-index:3;animation:nudge 2.2s ease-in-out infinite}
+.swipe svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.phone-hero.swiping .swipe{background:var(--yolk)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
 .badge{position:absolute;left:-50px;bottom:-26px;width:118px;height:118px;z-index:4;animation:spin 18s linear infinite}
 
 /* banda */
@@ -248,7 +268,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 @media (max-width:560px){
   .pad{padding-block:80px}
-  .mini{right:-8px;width:96px}
   .badge{width:92px;height:92px;left:-10px;bottom:-30px}
   .bubble{left:-6px}
   .folders{gap:36px 12px}
@@ -293,11 +312,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="photo-wrap" id="pw">
     <span class="tape t1"></span>
     <div class="bubble" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="photo" id="photo">
-      <img src="media/gissell.jpg" alt="Gissell Rea, creadora de contenido">
-      <span class="rec mono"><i></i>REC 00:15</span>
+    <div class="photo phone-hero" id="photo" role="region" aria-label="Videos donde aparece Gissell">
+      <div class="feed" id="feed">
+        <video class="cur" src="media/hero-1.mp4" poster="media/hero-1.jpg" muted playsinline preload="auto" aria-label="Gissell en una tienda de tecnología"></video>
+        <video src="media/hero-2.mp4" poster="media/hero-2.jpg" muted playsinline preload="metadata" aria-label="Gissell visitando una cafetería"></video>
+        <video src="media/hero-3.mp4" poster="media/hero-3.jpg" muted playsinline preload="metadata" aria-label="Gissell abriendo un calendario de adviento"></video>
+      </div>
+      <span class="notch" aria-hidden="true"></span>
+      <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <span class="rec mono"><i></i>REC</span>
+      <div class="side" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><small>12k</small></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4 21l4.2-1.9c1.2.4 2.5.6 3.8.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg><small>348</small></span>
+        <span><svg viewBox="0 0 24 24"><path d="M14 4l8 8-8 8v-5c-5.5 0-9 1.6-12 5 1-5.5 4-10 12-11V4z"/></svg><small>Enviar</small></span>
+      </div>
+      <span class="swipe mono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>desliza</span>
     </div>
-    <div class="mini" aria-hidden="true"><video src="media/p13-1.mp4" poster="media/p13-1.jpg" muted autoplay loop playsinline></video></div>
     <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="97" fill="#1D1B16"/><text fill="#FFD83D" font-family="DM Mono, monospace" font-size="15"><textPath href="#c" textLength="460" lengthAdjust="spacing">GRABADO · EDITADO · POR MÍ · 2026 ·</textPath></text><path d="M100 70l7 22h23l-18 13 7 22-19-14-19 14 7-22-18-13h23z" fill="#FFD83D"/></svg>
   </div>
 </div></section>
@@ -437,6 +467,25 @@ const rv=[...document.querySelectorAll('.rv')];
 if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});rv.forEach(el=>io.observe(el));setTimeout(()=>rv.forEach(el=>el.classList.add('in')),2500)}
 else rv.forEach(el=>el.classList.add('in'));
 if(reduce)document.querySelectorAll('video[autoplay]').forEach(x=>{x.removeAttribute('autoplay');x.pause()});
+
+/* hero: teléfono con los 3 videos y swipe vertical */
+(()=>{const vids=[...document.querySelectorAll('#feed video')],bars=[...document.querySelectorAll('#photo .bars b')],phone=document.getElementById('photo');
+  if(!vids.length)return;let i=0,busy=false;
+  const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  const paint=()=>bars.forEach((b,k)=>{b.style.width=k<i?'100%':k>i?'0%':((vids[i].currentTime/(vids[i].duration||1))*100)+'%'});
+  const go=n=>{if(busy)return;busy=true;const cur=vids[i],nx=vids[n];
+    nx.style.transition='none';nx.style.transform='translateY(100%)';nx.currentTime=0;nx.preload='auto';void nx.offsetHeight;
+    nx.style.transition='';cur.style.transform='translateY(-100%)';nx.style.transform='translateY(0)';
+    phone.classList.add('swiping');play(nx);i=n;paint();
+    setTimeout(()=>{cur.pause();cur.style.transition='none';cur.style.transform='translateY(100%)';phone.classList.remove('swiping');busy=false},750)};
+  const next=()=>go((i+1)%vids.length);
+  vids.forEach((v,k)=>{if(k)v.style.transform='translateY(100%)';v.addEventListener('ended',()=>{if(k===i)next()});v.addEventListener('timeupdate',()=>{if(k===i)paint()})});
+  phone.addEventListener('click',next);
+  let y0=null;phone.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+  phone.addEventListener('touchend',e=>{if(y0!==null&&y0-e.changedTouches[0].clientY>40)next();y0=null},{passive:true});
+  if(reduce){vids.forEach(v=>v.loop=false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(vids[i]):vids[i].pause()),{threshold:.2}).observe(phone);
+})();
 
 const pw=document.getElementById('pw'),ph=document.getElementById('photo');
 if(!reduce&&matchMedia('(pointer:fine)').matches){
