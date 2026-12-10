@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Gissell Rea Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,9 +44,13 @@ img,video{max-width:100%;display:block}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--cream)}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:14px;background:color-mix(in srgb,var(--cream) 85%,transparent);backdrop-filter:blur(12px)}
 .nav .wrap{display:flex;align-items:center;gap:24px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 12px 10px 20px}
-.brand{font-family:var(--serif);font-size:1.6rem;line-height:1;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--yolk);box-shadow:0 0 0 2px var(--ink)}
-.brand b{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.04em}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1;cursor:pointer;color:var(--ink)}
+.brand .bp{width:36px;height:36px;flex:none;border-radius:11px;background:var(--ink);display:grid;place-items:center;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--yolk);transition:transform .4s var(--ease)}
+.brand .bp svg{width:13px;fill:var(--yolk);margin-left:2px}
+.brand:hover .bp{transform:rotate(4deg) scale(1.06)}
+.brand .bs{font-family:var(--script);font-size:2.5rem;line-height:.7;margin-top:6px;letter-spacing:0}
+.brand .bt{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.2em;background:var(--yolk);padding:4px 6px;border-radius:5px;align-self:flex-start;margin-top:2px;transform:rotate(3deg)}
+footer .brand{color:var(--cream)}footer .brand .bp{background:var(--yolk);box-shadow:3px 3px 0 #fffcf133}footer .brand .bp svg{fill:var(--ink)}footer .brand .bt{color:var(--ink)}
 .links{display:flex;gap:6px;margin-left:auto}
 .links button{background:none;border:0;padding:6px 12px;border-radius:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 .links button:hover{background:var(--butter)}
@@ -282,7 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </style>
 
 <header class="nav gut"><div class="wrap">
-  <span class="brand"><i></i>gissell <b>rea</b></span>
+  <a class="brand" href="#" aria-label="Gissell Rea, inicio"><span class="bp" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="bs">Gissell</span><span class="bt">REA</span></a>
   <nav class="links" aria-label="Secciones">
     <button data-go="sobre">Sobre mí</button><button data-go="portafolio">Portafolio</button><button data-go="proceso">Proceso</button><button data-go="servicios">Servicios</button>
   </nav>
@@ -409,7 +420,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="crow"><span class="mono">Correo</span><span class="v">gissellarp19@gmail.com</span><span class="a"><button data-copy="gissellarp19@gmail.com">Copiar</button></span></div>
   </div>
 </div></section>
-<footer class="gut"><div class="wrap"><span class="mono">© 2026 Gissell Rea</span><span class="mono">Barquisimeto, Venezuela</span></div></footer>
+<footer class="gut"><div class="wrap" style="align-items:center"><a class="brand" href="#" aria-label="Volver arriba"><span class="bp" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="bs">Gissell</span><span class="bt">REA</span></a><span class="mono">© 2026 Gissell Rea</span><span class="mono">Barquisimeto, Venezuela</span></div></footer>
 
 <script>
 (()=>{
